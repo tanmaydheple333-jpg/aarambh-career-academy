@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AARAMBH CAREER ACADEMY — Class 4th to 9th</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fixed 3D Interactive Canvas */
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.18);
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+    .brand-dot {
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+    nav a:hover { color: #0284c7; }
+
+    /* Main Content Layer */
+    main { position: relative; z-index: 10; }
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 20px 56px;
+    }
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-card {
+      max-width: 620px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 26px;
+      padding: 34px 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 50px rgba(2, 132, 199, 0.14);
+    }
+    .pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.12;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 900;
+      color: #0c4a6e;
+      margin-bottom: 10px;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 22px;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #0284c7;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+    }
+    .btn-outline {
+      background: #fff;
+      color: #0369a1;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      transition: 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #0284c7;
+      box-shadow: 0 16px 34px rgba(2, 132, 199, 0.14);
+    }
+    .card h3 {
+      font-size: 17px;
+      color: #0369a1;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+
+    /* Faculty Section */
+    .faculty-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .teacher {
+      background: rgba(255, 255, 255, 0.9);
+      border-left: 5px solid #0284c7;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.09);
+    }
+    .teacher h3 { font-size: 18px; color: #0c4a6e; margin-bottom: 4px; }
+    .teacher .role { font-size: 12px; font-weight: 700; color: #0284c7; margin-bottom: 8px; }
+
+    /* Inquiry Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+    form { display: grid; gap: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .phone-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #0369a1;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 36px;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <header>
+    <a class="brand" href="#home">
+      <div class="brand-dot">A</div>
+      <span>AARAMBH CAREER ACADEMY</span>
+    </a>
+    <nav>
+      <a href="#batches">बॅचेस</a>
+      <a href="#features">वैशिष्ट्ये</a>
+      <a href="#faculty">शिक्षक</a>
+      <a href="#admission">प्रवेश / संपर्क</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home">
+      <div class="hero-card">
+        <div class="pill">ADMISSIONS OPEN · CLASS 4TH TO 9TH</div>
+        <h1>AARAMBH CAREER ACADEMY</h1>
+        <p class="lead">
+          इयत्ता <strong>४थी ते ९वी</strong> साठी मजबूत पाया (Foundation), रेग्युलर बॅचेस आणि स्पर्धा परीक्षांची अचूक तयारी — <strong>Digital Smart Board</strong> आणि <strong>Custom OMR टेस्ट सिरीज</strong> सोबत.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#admission">प्रवेश चौकशी करा</a>
+          <a class="btn btn-outline" href="tel:8983893237">कॉल: 8983893237</a>
+          <a class="btn btn-outline" href="https://youtube.com/@arambhcareeracademy" target="_blank">YouTube चॅनेल</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batches Section -->
+    <section id="batches">
+      <h2>उपलब्ध बॅचेस (Class 4th to 9th)</h2>
+      <p class="lead">प्रत्येक विद्यार्थ्याकडे वैयक्तिक लक्ष आणि बोर्ड व स्पर्धा परीक्षेच्या पॅटर्ननुसार नियोजनबद्ध अभ्यास.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Regular Batches (4th–9th)</h3>
+          <p>सर्व मुख्य विषयांची सखोल तयारी व नियमित सराव चाचण्या.</p>
+          <ul>
+            <li>गणित (Mathematics) व विज्ञान (Science)</li>
+            <li>इंग्रजी, मराठी, हिंदी व संस्कृत</li>
+            <li>इतिहास व सामाजिक शास्त्र (Social Studies)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>MSCE Scholarship & Navodaya</h3>
+          <p>लहान वयातच स्पर्धा परीक्षेची सवय आणि वेग व अचूकतेवर भर.</p>
+          <ul>
+            <li>इयत्ता ४थी व ७वी MSCE स्कॉलरशिप</li>
+            <li>इयत्ता ५वी नवोदय प्रवेश परीक्षा</li>
+            <li>बायलिन्ग्वल प्रश्नपत्रिका व सराव</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Homi Bhabha & Foundation</h3>
+          <p>वैज्ञानिक दृष्टीकोन आणि संकल्पना स्पष्टतेसाठी विशेष मार्गदर्शन.</p>
+          <ul>
+            <li>होमी भाभा बालवैज्ञानिक परीक्षा (6th & 9th)</li>
+            <li>Digital Smart Board वर 3D व्हिज्युअल समज</li>
+            <li>Weekly OMR टेस्ट व पालक रिपोर्ट</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+      <h2>अकॅडमीची खास वैशिष्ट्ये</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Digital Smart Board</h3>
+          <p>अवघड गणिते व विज्ञानातील संकल्पना 3D अ‍ॅनिमेशन आणि इंटरॅक्टिव्ह स्मार्ट बोर्डवर सोप्या भाषेत शिकवल्या जातात.</p>
+        </div>
+        <div class="card">
+          <h3>Custom OMR & Exam Pattern</h3>
+          <p>खऱ्या स्पर्धा परीक्षेसारखा अनुभव मिळावा म्हणून स्वतःच्या कस्टम OMR शीट्स आणि सराव परीक्षा घेतल्या जातात.</p>
+        </div>
+        <div class="card">
+          <h3>YouTube & Notes Support</h3>
+          <p>महत्त्वाच्या नोट्स PDF स्वरूपात आणि रिव्हिजन व्हिडिओ <strong>@arambhcareeracademy</strong> चॅनेलवर उपलब्ध.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty">
+      <h2>मार्गदर्शक शिक्षक</h2>
+      <div class="faculty-box">
+        <div class="teacher">
+          <h3>Tanmay (Dada) Dheple</h3>
+          <div class="role">Co-Founder & Lead Educator</div>
+          <p>गणित (Maths), इंग्रजी, मराठी व स्पर्धा परीक्षा (नवोदय, स्कॉलरशिप) मार्गदर्शन.</p>
+          <a class="phone-link" href="tel:8983893237">📞 8983893237</a>
+        </div>
+        <div class="teacher">
+          <h3>Yash Dheple Sir</h3>
+          <div class="role">Co-Founder & Senior Educator</div>
+          <p>विज्ञान (Science), इतिहास, भूगोल व सामाजिक शास्त्र मार्गदर्शन.</p>
+          <a class="phone-link" href="tel:7620874689">📞 7620874689</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission / Contact Section -->
+    <section id="admission">
+      <h2>प्रवेश चौकशी (Admission Inquiry)</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>थेट संपर्क साधा</h3>
+          <p><strong>ठिकाण:</strong> वडगाव कोल्हाटी (बजाज नगर / वाळूज परिसर), छत्रपती संभाजीनगर, महाराष्ट्र.</p>
+          <p style="margin-top: 10px;"><strong>वेळ:</strong> सकाळी व संध्याकाळी नियमित बॅचेस उपलब्ध.</p>
+          <div style="margin-top: 12px;">
+            <a class="phone-link" href="tel:8983893237">8983893237</a><br />
+            <a class="phone-link" href="tel:7620874689">7620874689</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>WhatsApp वर चौकशी पाठवा</h3>
+          <form id="whatsappForm">
+            <input type="text" id="studentName" placeholder="विद्यार्थ्याचे नाव" required />
+            <select id="studentClass" required>
+              <option value="">इयत्ता निवडा</option>
+              <option>Class 4th (Scholarship / Regular)</option>
+              <option>Class 5th (Navodaya / Regular)</option>
+              <option>Class 6th (Homi Bhabha / Regular)</option>
+              <option>Class 7th (Scholarship / Regular)</option>
+              <option>Class 8th (Regular / Foundation)</option>
+              <option>Class 9th (Homi Bhabha / Regular)</option>
+            </select>
+            <input type="tel" id="parentPhone" placeholder="पालकांचा मोबाईल नंबर" required />
+            <textarea id="note" rows="2" placeholder="अतिरिक्त माहिती (पर्यायी)"></textarea>
+            <button type="submit" class="btn btn-primary" style="justify-content:center;">WhatsApp वर मेसेज पाठवा</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 AARAMBH CAREER ACADEMY · Class 4th to 9th · छत्रपती संभाजीनगर
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('scene');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 12);
+
+    scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0284c7, 1.2));
+    const dir = new THREE.DirectionalLight(0xffffff, 1.4);
+    dir.position.set(6, 8, 10);
+    scene.add(dir);
+
+    // Subtle floating 3D academic shapes in Light Sky Blue
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const matSky = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      metalness: 0.25,
+      roughness: 0.2,
+      transparent: true,
+      opacity: 0.42
+    });
+    const matWire = new THREE.MeshBasicMaterial({
+      color: 0x0284c7,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22
+    });
+
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.08, 16, 64), matSky);
+    ring1.position.set(4.8, 0.8, -2);
+    ring1.rotation.set(0.5, 0.4, 0.2);
+    group.add(ring1);
+
+    const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 0), matWire);
+    ico.position.set(4.8, 0.8, -2);
+    group.add(ico);
+
+    const oct = new THREE.Mesh(new THREE.OctahedronGeometry(1.2, 0), matSky);
+    oct.position.set(-5.2, -1.8, -3);
+    group.add(oct);
+
+    const dodeca = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 0), matWire);
+    dodeca.position.set(-4.5, 3.0, -4);
+    group.add(dodeca);
+
+    let scrollYNorm = 0;
+    addEventListener('scroll', () => {
+      const max = Math.max(1, document.body.scrollHeight - innerHeight);
+      scrollYNorm = scrollY / max;
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      ring1.rotation.z = t * 0.25;
+      ring1.rotation.x = 0.5 + Math.sin(t * 0.4) * 0.15;
+      ico.rotation.y = t * 0.35;
+      ico.rotation.x = t * 0.2;
+      oct.rotation.y = -t * 0.4;
+      oct.position.y = -1.8 + Math.sin(t * 0.9) * 0.35;
+      dodeca.rotation.z = t * 0.3;
+
+      group.position.y = scrollYNorm * 3.2;
+      group.rotation.y = scrollYNorm * 0.8;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    // Direct WhatsApp Inquiry redirect
+    document.getElementById('whatsappForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value;
+      const phone = document.getElementById('parentPhone').value.trim();
+      const note = document.getElementById('note').value.trim();
+
+      const text = `नमस्कार! AARAMBH CAREER ACADEMY मध्ये प्रवेशाबद्दल चौकशी करायची आहे.%0Aविद्यार्थ्याचे नाव: ${encodeURIComponent(name)}%0Aइयत्ता: ${encodeURIComponent(cls)}%0Aपालकांचा नंबर: ${encodeURIComponent(phone)}${note ? `%0Aमाहिती: ${encodeURIComponent(note)}` : ''}`;
+      window.open(`https://wa.me/918983893237?text=${text}`, '_blank');
+    });
+  </script>
+</body>
+</html>
